@@ -1,0 +1,70 @@
+.not-found-page{
+  --nf-ink:#f4f0e8;
+  --nf-muted:#c1ccdc;
+  --nf-accent:#f4d35e;
+  position:relative;isolation:isolate;display:grid;place-items:center;
+  min-height:100svh;overflow:hidden;padding:100px 24px 72px;
+  background:\n    radial-gradient(ellipse at 50% 38%,rgba(70,70,70,.24) 0%,rgba(24,24,24,.12) 42%,transparent 70%),\n    linear-gradient(145deg,#171717 0%,#090909 56%,#000000 100%);
+  color:var(--nf-ink);font-family:inherit;text-align:center
+}
+.not-found-page::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.32;
+  background:
+    radial-gradient(circle at 18% 22%,rgba(244,211,94,.14),transparent 18%),
+    radial-gradient(circle at 82% 72%,rgba(155,213,189,.11),transparent 20%),
+    repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(255,255,255,.07) 32px)
+}
+.not-found-page::after{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.12;
+  background-image:radial-gradient(rgba(255,255,255,.35) .55px,transparent .7px);background-size:5px 5px
+}
+.not-found-brand{position:absolute;top:30px;left:5vw;color:var(--nf-ink);font-size:15px;font-weight:900;letter-spacing:.16em;text-decoration:none}
+.not-found-brand span{color:var(--nf-accent);margin-left:8px}
+.not-found-content{
+  position:relative;z-index:1;width:min(900px,100%);padding:30px 24px 36px;
+  border:1px solid rgba(209,221,241,.12);background:rgba(0,0,0,.34);
+  box-shadow:0 24px 80px rgba(0,0,0,.16);backdrop-filter:blur(2px)
+}
+.not-found-kicker{display:inline-block;padding:9px 14px;background:#b9e7d2;color:#172034;font-size:10px;font-weight:900;letter-spacing:.16em;transform:rotate(-3deg)}
+.particle-404-wrap{position:relative;width:100%;margin:12px auto 0;line-height:0}
+.particle-404-canvas{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:900/330;touch-action:pan-y;overflow:visible}
+.particle-404-static{
+  position:absolute;inset:0;display:grid;place-items:center;color:#f4f0e8;
+  font:400 clamp(150px,29vw,286px)/1 'Jersey 10',Impact,sans-serif;
+  letter-spacing:.015em;opacity:.94;pointer-events:none
+}
+.particle-404-static.is-hidden{visibility:hidden}
+.not-found-content h1{margin:18px 0 12px;color:var(--nf-ink);font-size:clamp(20px,3.5vw,34px);letter-spacing:.04em}
+.not-found-content p{max-width:430px;margin:0 auto;color:var(--nf-muted);font-size:14px;line-height:1.8}
+.not-found-home{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:30px;padding:0 22px;
+  background:var(--nf-accent);color:#172034;font-size:11px;font-weight:900;letter-spacing:.08em;text-decoration:none;
+  box-shadow:5px 5px 0 rgba(0,0,0,.28);transition:transform .2s,box-shadow .2s
+}
+.not-found-home:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 rgba(0,0,0,.28)}
+.not-found-footer{position:absolute;right:5vw;bottom:25px;left:5vw;display:flex;justify-content:space-between;gap:20px;color:#aab8ce;font-size:9px;letter-spacing:.12em}
+
+@media(max-width:600px){
+  .not-found-page{padding:78px 14px 72px}
+  .not-found-content{padding:24px 12px 30px}
+  .not-found-footer{font-size:7px}
+  .not-found-footer span:last-child{max-width:130px;text-align:right}
+  .not-found-brand{top:22px}
+  .particle-404-static{font-size:clamp(130px,32vw,210px)}
+}
+@media(prefers-reduced-motion:reduce){.not-found-home{transition:none}}
+
+/* ASCII Sharks ocean layer */
+.ascii-shark-ocean{
+  position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;
+  pointer-events:none;opacity:.78;
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+.not-found-brand,.not-found-footer{z-index:2}
+
+.not-found-content{z-index:2;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+.not-found-page::before{z-index:1;pointer-events:none;opacity:.2}
+.not-found-page::after{z-index:1}
+@media(prefers-reduced-motion:reduce){
+  .ascii-shark-ocean{opacity:.55}
+}
